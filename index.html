@@ -73,19 +73,21 @@ table.vars td:last-child{border-radius:8px 0 0 8px;direction:ltr;text-align:righ
 .ret{color:var(--back)}
 .flash{animation:flash .8s ease}
 @keyframes flash{0%{background:rgba(255,159,28,.55)}100%{background:rgba(11,14,32,.6)}}
-.link{width:min(520px,100%);height:64px;position:relative}
-.arrow{position:absolute;top:4px;bottom:4px;width:3px;border-radius:3px}
-.arrow.go{right:30%;background:var(--go)}
-.arrow.back{left:30%;background:var(--back);transform-origin:bottom;animation:grow .5s ease both}
-.arrow.go{transform-origin:top;animation:grow .4s ease both}
+.link{width:min(520px,100%);height:64px;display:flex;direction:ltr;justify-content:space-between;align-items:stretch;padding:0 6%}
+.side{display:flex;align-items:center;gap:10px}
+.stage>*{min-width:0}
+.arrow{position:relative;width:3px;border-radius:3px;margin:6px 0;align-self:stretch}
+.arrow.go{background:var(--go);transform-origin:top;animation:grow .4s ease both}
+.arrow.back{background:var(--back);transform-origin:bottom;animation:grow .5s ease both}
 @keyframes grow{from{transform:scaleY(0)}to{transform:scaleY(1)}}
 .arrow.go::after,.arrow.back::after{content:"";position:absolute;left:50%;transform:translateX(-50%);border:8px solid transparent}
 .arrow.go::after{bottom:-10px;border-top:11px solid var(--go)}
 .arrow.back::after{top:-10px;border-bottom:11px solid var(--back)}
-.chip{position:absolute;top:50%;transform:translateY(-50%);direction:ltr;font-family:"JetBrains Mono",monospace;font-weight:700;font-size:14px;padding:4px 10px;border-radius:999px;white-space:nowrap}
-.chip.go{right:calc(30% + 14px);background:var(--go-soft);color:var(--go);border:1px solid var(--go)}
-.chip.back{left:calc(30% + 14px);background:var(--back-soft);color:var(--back);border:1px solid var(--back);animation:fly .6s cubic-bezier(.2,1.3,.4,1) both}
-@keyframes fly{from{opacity:0;transform:translateY(40%) scale(.6)}to{opacity:1;transform:translateY(-50%) scale(1)}}
+.chip{direction:ltr;font-family:"JetBrains Mono",monospace;font-weight:700;font-size:14px;padding:4px 10px;border-radius:999px;white-space:nowrap}
+.chip.go{background:var(--go-soft);color:var(--go);border:1px solid var(--go)}
+.chip.back{background:var(--back-soft);color:var(--back);border:1px solid var(--back);animation:fly .6s cubic-bezier(.2,1.3,.4,1) both}
+@keyframes fly{from{opacity:0;transform:translateY(40%) scale(.6)}to{opacity:1;transform:none}}
+@media(max-width:420px){.chip{font-size:12px;padding:3px 7px}.link{padding:0 2%}}
 .answer{margin-top:14px;font-size:22px;font-weight:800;text-align:center;animation:pop .5s both}
 .answer b{color:var(--back);direction:ltr;display:inline-block}
 .progress{height:6px;background:#0b0e20;border-radius:6px;overflow:hidden;margin-top:10px}
@@ -159,7 +161,7 @@ const EX = [
    pend:a=>`${a[0]%10} + SumDigits(${Math.floor(a[0]/10)})`, done:(a,r)=>`${a[0]%10} + ${r}`, comb:(a,r)=>a[0]%10+r,
    explainCall:a=>`${C(a[0]+' % 10 = '+(a[0]%10))} (ספרת האחדות), ו-${C(a[0]+' / 10 = '+Math.floor(a[0]/10))} (בלי האחדות). שולחים את ${C(Math.floor(a[0]/10))} לזימון חדש.`,
    explainBase:a=>`${C('n = '+a[0])} הוא ספרה אחת (קטן מ-10): סכום הספרות שלו הוא המספר עצמו.`},
- { id:"pow", tab:"חזקה b^e", fn:"Power", params:[{n:"b",v:2,min:-9,max:9},{n:"e",v:5,min:0,max:10}],
+ { id:"pow", tab:"חזקה b^e", fn:"Power", params:[{n:"b",v:2,min:-9,max:9},{n:"e",v:5,min:0,max:9}],
    code:[`${K("public static")} ${T("int")} ${F("Power")}(${T("int")} b, ${T("int")} e)`,`{`,`    ${K("if")} (e == ${N(0)})`,`        ${K("return")} ${N(1)};`,`    ${K("return")} b * ${F("Power")}(b, e - ${N(1)});`,`}`],
    lines:{cond:2,base:3,rec:4},
    cond:a=>`e == 0`, isBase:a=>a[1]===0, baseVal:a=>1, next:a=>[a[0],a[1]-1],
@@ -223,8 +225,9 @@ function render(animIdx){
     if(d < opened-1){
       const back = returned.has(d);
       const freshBack = cur && cur.t==="ret" && cur.d===d;
-      h += `<div class="link"><div class="arrow go" style="animation:none"></div><span class="chip go">${ex.params.map((p,i)=>p.n+"="+frames[d+1][i]).join(", ")}</span>`
-        + (back ? `<div class="arrow back" style="${freshBack?"":"animation:none"}"></div><span class="chip back" style="${freshBack?"":"animation:none"}">return ${vals[d+1]}</span>` : "") + `</div>`;
+      h += `<div class="link"><div class="side">`
+        + (back ? `<span class="chip back" style="${freshBack?"":"animation:none"}">return ${vals[d+1]}</span><div class="arrow back" style="${freshBack?"":"animation:none"}"></div>` : "")
+        + `</div><div class="side"><div class="arrow go" style="animation:none"></div><span class="chip go">${ex.params.map((p,i)=>p.n+"="+frames[d+1][i]).join(", ")}</span></div></div>`;
     }
   }
   if(!opened) h = `<div style="color:var(--muted);padding:40px 10px;text-align:center;font-size:18px">לחצו «צעד הבא» כדי לזמן את ${ex.fn}(${argStr(args)}) 👇</div>`;
@@ -263,9 +266,10 @@ function choose(e){
   document.querySelectorAll(".tab").forEach(t=>t.classList.toggle("on", t.dataset.id===ex.id));
   document.getElementById("code").innerHTML = ex.code.map(l=>`<span class="ln">${l}</span>`).join("");
   document.getElementById("params").innerHTML = ex.params.map((p,i)=>`<label>${p.n} =</label><input type="number" data-i="${i}" value="${p.v}" min="${p.min}" max="${p.max}">`).join("");
+  document.querySelectorAll("#params input").forEach(inp=>inp.addEventListener("keydown",e=>{ if(e.key==="Enter") inp.blur(); }));
   document.querySelectorAll("#params input").forEach(inp=>inp.addEventListener("change",()=>{
     const p = ex.params[+inp.dataset.i]; let v = parseInt(inp.value,10); if(isNaN(v)) v = p.v;
-    v = Math.max(p.min, Math.min(p.max, v)); inp.value = v; args[+inp.dataset.i] = v; model = build(); reset();
+    v = Math.max(p.min, Math.min(p.max, v)); inp.value = v; args[+inp.dataset.i] = v; model = build(); reset(); inp.blur();
   }));
   model = build(); render(false);
 }

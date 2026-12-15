@@ -45,6 +45,7 @@ main{max-width:1100px;margin:0 auto;padding:10px 16px 60px}
 .what .io{font-size:14px;color:var(--muted)} .what .io b{color:var(--text)}
 .code.main{margin-top:8px;font-size:13px;opacity:.9}
 @media(max-width:420px){.code{font-size:12px}}
+@media(max-width:960px){.code{white-space:pre-wrap;overflow-wrap:anywhere}.code .ln{display:block;padding-left:4ch;text-indent:-4ch}}
 .kw{color:#c792ea}.ty{color:#82aaff}.nu{color:#f78c6c}.fn{color:#ffcb6b}
 .ctrl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:14px 0 6px}
 .ctrl label{color:var(--muted);font-size:14px}
@@ -148,34 +149,34 @@ footer{text-align:center;color:var(--muted);font-size:13px;margin-top:30px}
 const C = s => `<span class="ltr" dir="ltr">${s}&lrm;</span>&lrm;`;
 const K = s => `<span class="kw">${s}</span>`, T = s => `<span class="ty">${s}</span>`, F = s => `<span class="fn">${s}</span>`, N = s => `<span class="nu">${s}</span>`;
 const EX = [
- { id:"fact", tab:"עצרת n!", fn:"Factorial", params:[{n:"n",v:4,min:0,max:8}],
-   code:[`${K("public static")} ${T("int")} ${F("Factorial")}(${T("int")} n)`,`{`,`    ${K("if")} (n == ${N(0)})`,`        ${K("return")} ${N(1)};`,`    ${K("return")} n * ${F("Factorial")}(n - ${N(1)});`,`}`],
+ { id:"fact", tab:"עצרת n!", fn:"Fact", params:[{n:"n",v:4,min:0,max:8}],
+   code:[`${K("public static")} ${T("int")} ${F("Fact")}(${T("int")} n)`,`{`,`    ${K("if")} (n == ${N(0)})`,`        ${K("return")} ${N(1)};`,`    ${K("return")} n * ${F("Fact")}(n - ${N(1)});`,`}`],
    lines:{cond:2,base:3,rec:4},
    cond:a=>`n == 0`, isBase:a=>a[0]===0, baseVal:a=>1, next:a=>[a[0]-1],
-   pend:a=>`${a[0]} * Factorial(${a[0]-1})`, done:(a,r)=>`${a[0]} * ${r}`, comb:(a,r)=>a[0]*r,
-   explainCall:a=>`${C('n = '+a[0]+' ≠ 0')}, ולכן ${C('Factorial('+a[0]+')')} צריכה את ${C('Factorial('+(a[0]-1)+')')}. נפתח מרובע חדש.`,
-   explainBase:a=>`${C('n = 0')}: זה מקרה הבסיס! ${C('Factorial(0)')} מחזירה 1 מיד, בלי לקרוא שוב.`},
- { id:"sum", tab:"סכום 1..n", fn:"SumUpTo", params:[{n:"n",v:5,min:0,max:9}],
-   code:[`${K("public static")} ${T("int")} ${F("SumUpTo")}(${T("int")} n)`,`{`,`    ${K("if")} (n == ${N(0)})`,`        ${K("return")} ${N(0)};`,`    ${K("return")} n + ${F("SumUpTo")}(n - ${N(1)});`,`}`],
+   pend:a=>`${a[0]} * Fact(${a[0]-1})`, done:(a,r)=>`${a[0]} * ${r}`, comb:(a,r)=>a[0]*r,
+   explainCall:a=>`${C('n = '+a[0]+' ≠ 0')}, ולכן ${C('Fact('+a[0]+')')} צריכה את ${C('Fact('+(a[0]-1)+')')}. נפתח מרובע חדש.`,
+   explainBase:a=>`${C('n = 0')}: זה מקרה הבסיס! ${C('Fact(0)')} מחזירה 1 מיד, בלי לקרוא שוב.`},
+ { id:"sum", tab:"סכום 1..n", fn:"Sum", params:[{n:"n",v:5,min:0,max:9}],
+   code:[`${K("public static")} ${T("int")} ${F("Sum")}(${T("int")} n)`,`{`,`    ${K("if")} (n == ${N(0)})`,`        ${K("return")} ${N(0)};`,`    ${K("return")} n + ${F("Sum")}(n - ${N(1)});`,`}`],
    lines:{cond:2,base:3,rec:4},
    cond:a=>`n == 0`, isBase:a=>a[0]===0, baseVal:a=>0, next:a=>[a[0]-1],
-   pend:a=>`${a[0]} + SumUpTo(${a[0]-1})`, done:(a,r)=>`${a[0]} + ${r}`, comb:(a,r)=>a[0]+r,
-   explainCall:a=>`${C('SumUpTo('+a[0]+') = '+a[0]+' + SumUpTo('+(a[0]-1)+')')}. את הסכום של המספרים הקטנים נבקש מזימון חדש.`,
+   pend:a=>`${a[0]} + Sum(${a[0]-1})`, done:(a,r)=>`${a[0]} + ${r}`, comb:(a,r)=>a[0]+r,
+   explainCall:a=>`${C('Sum('+a[0]+') = '+a[0]+' + Sum('+(a[0]-1)+')')}. את הסכום של המספרים הקטנים נבקש מזימון חדש.`,
    explainBase:a=>`${C('n = 0')}: הסכום של אף מספר הוא 0. מקרה הבסיס מחזיר 0.`},
- { id:"digits", tab:"סכום ספרות", fn:"SumOfDigits", params:[{n:"n",v:4736,min:0,max:99999999}],
-   code:[`${K("public static")} ${T("int")} ${F("SumOfDigits")}(${T("int")} n)`,`{`,`    ${K("if")} (n < ${N(10)})`,`        ${K("return")} n;`,`    ${K("return")} n % ${N(10)} + ${F("SumOfDigits")}(n / ${N(10)});`,`}`],
+ { id:"digits", tab:"סכום ספרות", fn:"SumDigits", params:[{n:"n",v:4736,min:0,max:99999999}],
+   code:[`${K("public static")} ${T("int")} ${F("SumDigits")}(${T("int")} n)`,`{`,`    ${K("if")} (n < ${N(10)})`,`        ${K("return")} n;`,`    ${K("return")} n % ${N(10)} + ${F("SumDigits")}(n / ${N(10)});`,`}`],
    lines:{cond:2,base:3,rec:4},
    cond:a=>`n < 10`, isBase:a=>a[0]<10, baseVal:a=>a[0], next:a=>[Math.floor(a[0]/10)],
-   pend:a=>`${a[0]%10} + SumOfDigits(${Math.floor(a[0]/10)})`, done:(a,r)=>`${a[0]%10} + ${r}`, comb:(a,r)=>a[0]%10+r,
+   pend:a=>`${a[0]%10} + SumDigits(${Math.floor(a[0]/10)})`, done:(a,r)=>`${a[0]%10} + ${r}`, comb:(a,r)=>a[0]%10+r,
    explainCall:a=>`${C(a[0]+' % 10 = '+(a[0]%10))} (ספרת האחדות), ו-${C(a[0]+' / 10 = '+Math.floor(a[0]/10))} (בלי האחדות). שולחים את ${C(Math.floor(a[0]/10))} לזימון חדש.`,
    explainBase:a=>`${C('n = '+a[0])} הוא ספרה אחת (קטן מ-10): סכום הספרות שלו הוא המספר עצמו.`},
- { id:"pow", tab:"חזקה", fn:"RaiseToPower", params:[{n:"num",v:2,min:-9,max:9},{n:"exp",v:5,min:0,max:9}],
-   code:[`${K("public static")} ${T("int")} ${F("RaiseToPower")}(${T("int")} num, ${T("int")} exp)`,`{`,`    ${K("if")} (exp == ${N(0)})`,`        ${K("return")} ${N(1)};`,`    ${K("return")} num * ${F("RaiseToPower")}(num, exp - ${N(1)});`,`}`],
+ { id:"pow", tab:"חזקה", fn:"Power", params:[{n:"b",v:2,min:-9,max:9},{n:"e",v:5,min:0,max:9}],
+   code:[`${K("public static")} ${T("int")} ${F("Power")}(${T("int")} b, ${T("int")} e)`,`{`,`    ${K("if")} (e == ${N(0)})`,`        ${K("return")} ${N(1)};`,`    ${K("return")} b * ${F("Power")}(b, e - ${N(1)});`,`}`],
    lines:{cond:2,base:3,rec:4},
-   cond:a=>`exp == 0`, isBase:a=>a[1]===0, baseVal:a=>1, next:a=>[a[0],a[1]-1],
-   pend:a=>`${a[0]} * RaiseToPower(${a[0]}, ${a[1]-1})`, done:(a,r)=>`${a[0]} * ${r}`, comb:(a,r)=>a[0]*r,
-   explainCall:a=>`${C(a[0]+'^'+a[1]+' = '+a[0]+' * '+a[0]+'^'+(a[1]-1))}, ולכן ${C('RaiseToPower('+a[0]+', '+a[1]+')')} מבקשת את ${C('RaiseToPower('+a[0]+', '+(a[1]-1)+')')}.`,
-   explainBase:a=>`${C('exp = 0')}: כל מספר בחזקת 0 שווה 1. מקרה הבסיס.`},
+   cond:a=>`e == 0`, isBase:a=>a[1]===0, baseVal:a=>1, next:a=>[a[0],a[1]-1],
+   pend:a=>`${a[0]} * Power(${a[0]}, ${a[1]-1})`, done:(a,r)=>`${a[0]} * ${r}`, comb:(a,r)=>a[0]*r,
+   explainCall:a=>`${C(a[0]+'^'+a[1]+' = '+a[0]+' * '+a[0]+'^'+(a[1]-1))}, ולכן ${C('Power('+a[0]+', '+a[1]+')')} מבקשת את ${C('Power('+a[0]+', '+(a[1]-1)+')')}.`,
+   explainBase:a=>`${C('e = 0')}: כל מספר בחזקת 0 שווה 1. מקרה הבסיס.`},
  { id:"count", tab:"ספירת ספרות", fn:"CountDigits", params:[{n:"n",v:90210,min:0,max:99999999}],
    code:[`${K("public static")} ${T("int")} ${F("CountDigits")}(${T("int")} n)`,`{`,`    ${K("if")} (n < ${N(10)})`,`        ${K("return")} ${N(1)};`,`    ${K("return")} ${N(1)} + ${F("CountDigits")}(n / ${N(10)});`,`}`],
    lines:{cond:2,base:3,rec:4},
@@ -186,10 +187,10 @@ const EX = [
 ];
 
 const DESC = {
- fact:{what:"מחשבת עצרת: המכפלה 1·2·…·n.", pre:"n מספר שלם אי-שלילי", post:"מוחזרת העצרת של n", call:"Factorial(4)", out:"24", calc:"4! = 4·3·2·1 = 24"},
- sum:{what:"מחשבת את סכום המספרים מ-1 עד n.", pre:"n מספר שלם אי-שלילי", post:"מוחזר הסכום 1+2+…+n", call:"SumUpTo(5)", out:"15", calc:"1+2+3+4+5 = 15"},
- digits:{what:"מחשבת את סכום הספרות של מספר.", pre:"n מספר שלם אי-שלילי", post:"מוחזר סכום הספרות של n", call:"SumOfDigits(4736)", out:"20", calc:"4+7+3+6 = 20"},
- pow:{what:"מחשבת num בחזקת exp: מכפילה את num בעצמו exp פעמים.", pre:"num מספר שלם, exp מספר שלם אי-שלילי", post:"מוחזר num בחזקת exp", call:"RaiseToPower(2, 5)", out:"32", calc:"2·2·2·2·2 = 32"},
+ fact:{what:"מחשבת עצרת: המכפלה 1·2·…·n.", pre:"n מספר שלם אי-שלילי", post:"מוחזרת העצרת של n", call:"Fact(4)", out:"24", calc:"4! = 4·3·2·1 = 24"},
+ sum:{what:"מחשבת את סכום המספרים מ-1 עד n.", pre:"n מספר שלם אי-שלילי", post:"מוחזר הסכום 1+2+…+n", call:"Sum(5)", out:"15", calc:"1+2+3+4+5 = 15"},
+ digits:{what:"מחשבת את סכום הספרות של מספר.", pre:"n מספר שלם אי-שלילי", post:"מוחזר סכום הספרות של n", call:"SumDigits(4736)", out:"20", calc:"4+7+3+6 = 20"},
+ pow:{what:"מחשבת b בחזקת e: מכפילה את b בעצמו e פעמים.", pre:"b מספר שלם, e מספר שלם אי-שלילי", post:"מוחזר b בחזקת e", call:"Power(2, 5)", out:"32", calc:"2·2·2·2·2 = 32"},
  count:{what:"סופרת כמה ספרות יש במספר.", pre:"n מספר שלם אי-שלילי", post:"מוחזר מספר הספרות של n", call:"CountDigits(90210)", out:"5", calc:"9,0,2,1,0 = 5 ספרות"}
 };
 let ex = EX[0], args = ex.params.map(p=>p.v), steps = [], idx = 0, timer = null;
@@ -228,7 +229,7 @@ function render(animIdx){
     if(finished) cls += " finished";
     const condOk = ex.isBase(a);
     let rows = ex.params.map((p,i)=>`<tr><td>${p.n} (פרמטר)</td><td style="color:var(--go)">${a[i]}</td></tr>`).join("");
-    rows += `<tr><td>תנאי עצירה: ${C(ex.cond(a))}</td><td class="${condOk?"yes":"no"}">${condOk?"כן ✓":"לא ✗"}</td></tr>`;
+    rows += `<tr><td>תנאי עצירה: ${C(ex.cond(a))}</td><td class="${condOk?"yes":"no"}">${C(condOk?"true":"false")}</td></tr>`;
     if(isB){
       rows += `<tr><td>ערך מוחזר</td><td class="ret">${vals[d]}</td></tr>`;
     } else {
